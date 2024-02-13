@@ -11,7 +11,6 @@ import {
   useMatches
 } from "remix";
 import type { LinksFunction } from "remix";
-import { useLocation } from "react-router-dom";
 
 import styles from "./tailwind.css";
 import globalStylesUrl from "~/styles/global.css";
@@ -57,11 +56,10 @@ export let meta: MetaFunction = () => {
 };
 
 export default function App() {
-  const location = useLocation();
-
   useEffect(() => {
-    gtag.pageview(location.pathname);
-  }, [location]);
+    const pathname = window.location.pathname;
+    gtag.pageview(pathname);
+  }, []);
 
   return (
     <Document>
