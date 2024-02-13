@@ -40,7 +40,7 @@ export let loader: LoaderFunction = async ({ params }) => {
     const post = await getPost(params.slug || '');
     let data: PostDetailData = {
       post,
-      canonical: `https://frendyguo.me/${params.slug}`
+      canonical: `https://frendy.dev/${params.slug}`
     };
   
     return json(data);
