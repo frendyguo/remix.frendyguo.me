@@ -38,7 +38,7 @@ export default function Index() {
         <strong>Hi</strong> 👋, I'm <strong>Frendy Guo</strong>
       </h1>
       <p className="text-xl leading-relaxed mt-4 text-opacity-relax tablet:text-lg">I'm a <strong>Frontend Engineer</strong> from <strong>Indonesia</strong>. I mainly work with <a className="underline visited:underline" href="https://reactjs.org/">React</a> and <a className="underline visited:underline" href="https://www.typescriptlang.org/">Typescript</a>. Welcome to my <strong>personal website</strong>. This is where I share my thoughts about the latest web technologies.</p>
-      <p className="text-xl leading-relaxed mt-3 text-opacity-relax tablet:text-lg">I enjoy writing occassionally, <strong>you can find the latest things I wrote here:</strong></p>
+      <p className="text-xl leading-relaxed mt-3 text-opacity-relax tablet:text-lg">I enjoy writing occasionally, <strong>you can find the latest things I wrote here:</strong></p>
       <section className="mt-4 tablet:mt-6">
         {data.posts.map(post => (
           <Post
