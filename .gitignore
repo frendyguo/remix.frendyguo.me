@@ -10,3 +10,4 @@ api/_build
 .vercel
 /app/tailwind.css
 package-lock.json
+/app/helpers/posts.generated.json

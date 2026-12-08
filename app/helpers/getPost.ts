@@ -1,7 +1,6 @@
-import path from 'path';
 import { marked } from 'marked';
 import prism from 'prismjs';
-import fs from 'fs/promises';
+import markdownBySlug from './posts.generated.json';
 import readingTime from 'reading-time';
 import parseFrontMatter from 'front-matter';
 import type { PostDetail } from '../types/post';
@@ -37,10 +36,11 @@ export async function getPost(slug: string): Promise<PostDetail> {
     renderer
   });
 
-  const pathToPosts = `${__dirname}/../../app/posts`;
-  const filepath = path.join(pathToPosts, slug + '.md');
-  const file = await fs.readFile(filepath);
-  const { attributes, body } = parseFrontMatter<PostMarkdownAttributes>(file.toString());
+  if (!Object.prototype.hasOwnProperty.call(markdownBySlug, slug)) {
+    throw new Error('Post not found');
+  }
+  const source = markdownBySlug[slug as keyof typeof markdownBySlug];
+  const { attributes, body } = parseFrontMatter<PostMarkdownAttributes>(source);
   const markdown = marked(body, {});
   const reading = readingTime(markdown);
 
